@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 
 import com.eventease.dto.RegisterRequest;
 import com.eventease.entity.User;
+import com.eventease.exception.EmailAlreadyExistsException;
 import com.eventease.repository.UserRepository;
 import com.eventease.service.AuthService;
 
@@ -24,7 +25,7 @@ public class AuthServiceImpl implements AuthService{
 	public User register(RegisterRequest request) {
 		
 		if(userRepository.existsByEmail(request.getEmail())) {
-			throw new RuntimeException("Email already Exists");
+			throw new EmailAlreadyExistsException("Email already Exists");
 		}
 		
 		
