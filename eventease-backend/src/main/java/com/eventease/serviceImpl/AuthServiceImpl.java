@@ -10,6 +10,7 @@ import com.eventease.dto.LoginRequest;
 import com.eventease.dto.RegisterRequest;
 import com.eventease.entity.User;
 import com.eventease.exception.EmailAlreadyExistsException;
+import com.eventease.exception.InvalidCredentialsException;
 import com.eventease.repository.UserRepository;
 import com.eventease.service.AuthService;
 
@@ -42,18 +43,20 @@ public class AuthServiceImpl implements AuthService{
 
 	@Override
 	public User login(LoginRequest request) {
-		
-		
-		User user = userRepository.findByEmail(request.getEmail())
-				.orElseThrow(()-> new RuntimeException("Inavlid Email and Password"));
-		
-		if(!passwordEncoder.matches(request.getPassword(), user.getPassword())) {
-			throw new RuntimeException("Invalid email or password");
-		}
-		
-		return user;
-		
-		
+
+	    User user = userRepository.findByEmail(request.getEmail())
+	            .orElseThrow(() ->
+	                    new InvalidCredentialsException(
+	                            "Invalid email or password"));
+
+	    if (!passwordEncoder.matches(
+	            request.getPassword(), user.getPassword())) {
+
+	        throw new InvalidCredentialsException(
+	                "Invalid email or password");
+	    }
+
+	    return user;
 	}
 
 	

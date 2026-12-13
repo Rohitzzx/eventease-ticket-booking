@@ -15,4 +15,6 @@ public interface EventService {
     Event updateEvent(Long id, EventRequest request);
 
     void deleteEvent(Long id);
+    
+    List<Event> searchEvents(String title, String location);
 }

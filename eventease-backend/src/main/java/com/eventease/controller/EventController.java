@@ -46,4 +46,12 @@ public class EventController {
         eventService.deleteEvent(id);
         return ResponseEntity.noContent().build();
     }
+    
+    @GetMapping("/search")
+    public ResponseEntity<List<Event>> searchEvents(
+            @RequestParam(required = false) String title,
+            @RequestParam(required = false) String location) {
+
+        return ResponseEntity.ok(eventService.searchEvents(title, location));
+    }
 }
