@@ -94,4 +94,33 @@ public class AuthControllerTest {
                 .content(requestBody))
                 .andExpect(status().isBadRequest());
     }
+    
+    @Test
+    void shouldLoginUserWithValidCredentials() throws Exception {
+
+        String registerRequest = """
+                {
+                    "name": "Rohit",
+                    "email": "login@example.com",
+                    "password": "Test@123"
+                }
+                """;
+
+        mockMvc.perform(post("/api/auth/register")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(registerRequest))
+                .andExpect(status().isCreated());
+
+        String loginRequest = """
+                {
+                    "email": "login@example.com",
+                    "password": "Test@123"
+                }
+                """;
+
+        mockMvc.perform(post("/api/auth/login")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(loginRequest))
+                .andExpect(status().isOk());
+    }
 }

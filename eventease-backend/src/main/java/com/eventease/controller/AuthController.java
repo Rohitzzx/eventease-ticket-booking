@@ -6,6 +6,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import com.eventease.dto.LoginRequest;
 import com.eventease.dto.RegisterRequest;
 import com.eventease.dto.RegisterResponse;
 import com.eventease.entity.User;
@@ -29,5 +30,21 @@ public class AuthController {
         RegisterResponse response = new RegisterResponse(user.getId(), user.getName(), user.getEmail(), user.getRole());
 
         return new ResponseEntity<>(response, HttpStatus.CREATED);
+    }
+    
+    @PostMapping("/login")
+    public ResponseEntity<RegisterResponse> login(
+            @Valid @RequestBody LoginRequest request) {
+
+        User user = authService.login(request);
+
+        RegisterResponse response = new RegisterResponse(
+                user.getId(),
+                user.getName(),
+                user.getEmail(),
+                user.getRole()
+        );
+
+        return ResponseEntity.ok(response);
     }
 }
