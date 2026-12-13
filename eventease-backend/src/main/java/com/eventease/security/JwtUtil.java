@@ -21,6 +21,24 @@ public class JwtUtil {
 	private SecretKey getSigningKey() {
 	    return Keys.hmacShaKeyFor(Decoders.BASE64.decode(secret));
 	}
+	
+	public String extractEmail(String token) {
+	    return Jwts.parser()
+	            .verifyWith(getSigningKey())
+	            .build()
+	            .parseSignedClaims(token)
+	            .getPayload()
+	            .getSubject();
+	}
+	
+	public boolean validateToken(String token) {
+	    try {
+	        extractEmail(token);
+	        return true;
+	    } catch (Exception e) {
+	        return false;
+	    }
+	}
 
     public String generateToken(String email) {
 
