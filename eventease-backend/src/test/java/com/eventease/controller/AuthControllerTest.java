@@ -43,4 +43,55 @@ public class AuthControllerTest {
                 .content(requestBody))
                 .andExpect(status().isConflict());
     }
+    
+    @Test
+    void shouldReturnBadRequestWhenNameIsBlank() throws Exception {
+
+        String requestBody = """
+                {
+                    "name": "",
+                    "email": "blankname@example.com",
+                    "password": "Test@123"
+                }
+                """;
+
+        mockMvc.perform(post("/api/auth/register")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(requestBody))
+                .andExpect(status().isBadRequest());
+    }
+    
+    @Test
+    void shouldReturnBadRequestWhenEmailIsInvalid() throws Exception {
+
+        String requestBody = """
+                {
+                    "name": "Rohit",
+                    "email": "invalid-email",
+                    "password": "Test@123"
+                }
+                """;
+
+        mockMvc.perform(post("/api/auth/register")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(requestBody))
+                .andExpect(status().isBadRequest());
+    }
+    
+    @Test
+    void shouldReturnBadRequestWhenPasswordIsBlank() throws Exception {
+
+        String requestBody = """
+                {
+                    "name": "Rohit",
+                    "email": "blankpassword@example.com",
+                    "password": ""
+                }
+                """;
+
+        mockMvc.perform(post("/api/auth/register")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(requestBody))
+                .andExpect(status().isBadRequest());
+    }
 }
